@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shaxsiy Animatsiyali Web-ilova — Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Simple reset + base styles -->
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#98a0b3;
+      --accent1:#7c3aed;
+      --accent2:#06b6d4;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --transition: 400ms cubic-bezier(.2,.9,.2,1);
+    }
+
+    [data-theme="light"]{
+      --bg: #f7fafc;
+      --card: #ffffff;
+      --muted:#5b6470;
+      --accent1:#6d28d9;
+      --accent2:#0891b2;
+      --glass: rgba(0,0,0,0.04);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.08), transparent 8%),
+                  radial-gradient(900px 500px at 90% 90%, rgba(6,182,212,0.06), transparent 8%),
+                  var(--bg);
+      color: #e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      transition: background var(--transition), color var(--transition);
+      padding-bottom:80px;
+    }
+
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+    .logo{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:0.3px}
+    .logo .mark{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;color:white;font-weight:800;box-shadow:0 6px 20px rgba(2,6,23,0.6)}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{padding:8px 12px;border-radius:10px;opacity:0.95;font-weight:600}
+    nav a:hover{transform:translateY(-3px);transition:var(--transition)}
+    .theme-toggle{display:inline-flex;align-items:center;gap:8px;padding:6px;border-radius:999px;background:var(--glass);backdrop-filter: blur(6px);cursor:pointer}
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:center;
+      padding:36px 0 60px;
+    }
+    .hero-left h1{
+      margin:0 0 12px 0;
+      font-size:clamp(28px,4.6vw,48px);
+      line-height:1.02;
+      letter-spacing:-0.6px;
+    }
+    .typewriter{
+      display:inline-block;
+      color:var(--accent2);
+      font-weight:700;
+      white-space:nowrap;
+      border-right:2px solid rgba(255,255,255,0.12);
+      padding-right:6px;
+      margin-left:6px;
+    }
+    .hero p{color:var(--muted);max-width:56ch;margin-top:12px}
+
+    /* Card panel */
+    .profile-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:18px;
+      padding:18px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      position:relative;
+      overflow:hidden;
+    }
+    .avatar{
+      width:96px;height:96px;border-radius:14px;overflow:hidden;border:3px solid rgba(255,255,255,0.04);
+      display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px;
+      background:linear-gradient(135deg,var(--accent1),var(--accent2));
+      color:white;margin-bottom:12px;
+    }
+    .badges{display:flex;gap:8px;flex-wrap:wrap}
+    .badge{background:var(--glass);padding:8px;border-radius:10px;font-weight:600;font-size:13px}
+
+    /* Particles (simple) */
+    .particles{position:absolute;inset:0;pointer-events:none;opacity:0.55}
+
+    /* About & skills */
+    .section{margin:64px 0;padding:28px;background:linear-gradient(180deg, transparent, rgba(0,0,0,0.02));border-radius:16px}
+    .skills{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+    .skill{display:flex;align-items:center;gap:12px}
+    .skill .track{flex:1;height:10px;background:rgba(255,255,255,0.06);border-radius:999px;overflow:hidden}
+    .skill .bar{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--accent1),var(--accent2));transition:width 900ms cubic-bezier(.2,.9,.2,1)}
+
+    /* Portfolio grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+    .card{
+      background:var(--card);
+      border-radius:14px;padding:14px;cursor:pointer;overflow:hidden;position:relative;
+      transition: transform 400ms cubic-bezier(.2,.9,.2,1), box-shadow 400ms;
+      box-shadow: 0 8px 20px rgba(2,6,23,0.45);
+    }
+    .card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 18px 50px rgba(2,6,23,0.6)}
+    .card img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:10px}
+    .card h3{margin:0 0 6px 0}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:flex;align-items:center;justify-content:center;z-index:60;opacity:0;pointer-events:none;transition:opacity 240ms}
+    .modal{background:var(--card);border-radius:12px;padding:22px;max-width:820px;width:92%;box-shadow:0 40px 120px rgba(2,6,23,0.7)}
+    .modal.open{transform:translateY(0)}
+    .modal-backdrop.show{opacity:1;pointer-events:auto}
+
+    /* Contact form */
+    form{display:grid;gap:12px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px;border-radius:10px;color:inherit;outline:none}
+    input:focus,textarea:focus{box-shadow:0 6px 30px rgba(2,6,23,0.6);border-color:rgba(255,255,255,0.08)}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;font-weight:700;border:none;cursor:pointer}
+
+    footer{margin-top:60px;padding:30px 0;color:var(--muted);text-align:center}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; padding-bottom:32px}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      .grid{grid-template-columns:1fr}
+      header{padding:10px 0}
+      .logo span{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo" aria-hidden="true">
+        <div class="mark">Sh</div>
+        <div>
+          <div style="font-weight:800">Shoxjahon</div>
+          <div style="font-size:12px;color:var(--muted)">Frontend Developer</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+        <div class="theme-toggle" id="themeToggle" role="button" title="Toggle theme" aria-pressed="false">
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" style="display:none">
+            <path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" style="display:inline-block">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-left">
+          <h1>Salom, men — Shoxjahon<span class="typewriter" id="typewriter">Frontend developer</span></h1>
+          <p>Interaktiv, animatsiyali va responsiv web-ilovalar yarataman. Dizaynni kodga aylantirish, animatsiyalar (GSAP / CSS), va foydalanuvchi tajribasini optimallashtirish ustaman.</p>
+
+          <div style="margin-top:18px;display:flex;gap:10px;align-items:center">
+            <a class="btn" href="#portfolio">Portfolio ko'rish</a>
+            <a style="padding:10px 12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.06);display:inline-flex;align-items:center" href="#contact">Kontakt</a>
+          </div>
+
+          <div style="margin-top:18px;display:flex;gap:12px;align-items:center;color:var(--muted)">
+            <div style="display:flex;gap:8px;align-items:center">
+              <strong style="font-weight:800">5+</strong>
+              <div style="font-size:13px">Yil tajriba</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <strong style="font-weight:800">20+</strong>
+              <div style="font-size:13px">Loyihalar</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="profile-card" aria-label="Profile card">
+          <div class="particles" id="particles" aria-hidden="true"></div>
+          <div style="display:flex;gap:14px;align-items:flex-start">
+            <div>
+              <div class="avatar">Sh O</div>
+            </div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+                <div>
+                  <div style="font-weight:800;font-size:17px">Shoxjahon olloberganov</div>
+                  <div style="font-size:13px;color:var(--muted)">Frontend — Animatsiya & UI</div>
+                </div>
+                <div style="text-align:right">
+                  <div style="font-weight:800">Available</div>
+                  <div style="font-size:13px;color:var(--muted)">Freelance / Full-time</div>
+                </div>
+              </div>
+
+              <div style="margin-top:12px" class="badges">
+                <div class="badge">HTML</div>
+                <div class="badge">CSS</div>
+                <div class="badge">JavaScript</div>
+                <div class="badge">GSAP</div>
+                <div class="badge">Figma → HTML</div>
+              </div>
+
+              <div style="margin-top:14px;display:flex;gap:8px">
+                <a class="btn" href="#contact">Xabar yuborish</a>
+                <a style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);display:inline-flex;align-items:center" href="#" onclick="downloadCV()">CV yuklab olish</a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="section" aria-labelledby="aboutTitle">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:18px">
+          <div>
+            <h2 id="aboutTitle">About — Men nimani yaxshi ko'raman</h2>
+            <p style="color:var(--muted);max-width:60ch">Men interaktiv frontend, animatsiyalar va foydalanuvchi tajribasini yaratish bilan shug'ullanaman. Asosiy diqqatim performans va silliq animasiyalarga qaratilgan.</p>
+          </div>
+          <div style="min-width:280px;text-align:right;color:var(--muted)">
+            <div>Joylashuv: Xorazm, Uzbekistan</div>
+            <div>Email: shoxjahonolloberganov3@mail.com</div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px">
+          <h3>Skills</h3>
+          <div class="skills" id="skillsList">
+            <div class="skill">
+              <div style="width:120px;font-weight:700">HTML & CSS</div>
+              <div class="track"><div class="bar" data-value="95"></div></div>
+            </div>
+            <div class="skill">
+              <div style="width:120px;font-weight:700">JavaScript</div>
+              <div class="track"><div class="bar" data-value="88"></div></div>
+            </div>
+            <div class="skill">
+              <div style="width:120px;font-weight:700">GSAP / Anim</div>
+              <div class="track"><div class="bar" data-value="84"></div></div>
+            </div>
+            <div class="skill">
+              <div style="width:120px;font-weight:700">Figma → Dev</div>
+              <div class="track"><div class="bar" data-value="92"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PORTFOLIO -->
+      <section id="portfolio" class="section" aria-labelledby="portfolioTitle">
+        <h2 id="portfolioTitle">Portfolio</h2>
+        <p style="color:var(--muted)">Ba'zi yaqinda yakunlangan loyihalarim. Item ustiga bosing va batafsil koʻring.</p>
+
+        <div class="grid" id="portfolioGrid">
+          <!-- Cards inserted by JS for variable content -->
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="section" aria-labelledby="contactTitle">
+        <h2 id="contactTitle">Kontakt</h2>
+        <p style="color:var(--muted)">Savollar yoki hamkorlik — xabar qoldiring.</p>
+
+        <form id="contactForm" onsubmit="return handleContact(event)" aria-label="Contact form">
+          <input id="name" type="text" placeholder="Ism va familiya" required />
+          <input id="email" type="email" placeholder="Email" required />
+          <textarea id="message" rows="6" placeholder="Xabaringiz..." required></textarea>
+          <div style="display:flex;gap:10px;align-items:center">
+            <button class="btn" type="submit">Yuborish</button>
+            <div id="contactStatus" style="color:var(--muted)"></div>
+          </div>
+        </form>
+      </section>
+
+    </main>
+
+    <footer>
+      © <span id="year"></span> Shoxjahon — Built with ❤️ — Animatsiyalangan Web-ilova
+    </footer>
+  </div>
+
+  <!-- Modal markup -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="closeModal" style="float:right;border:none;background:transparent;color:var(--muted);font-weight:700;cursor:pointer">✕</button>
+      <h3 id="modalTitle">Loyiha nomi</h3>
+      <p id="modalDesc" style="color:var(--muted)">Loyiha haqida qisqacha ma'lumot.</p>
+      <div id="modalMedia" style="margin-top:12px"></div>
+      <div style="margin-top:14px;display:flex;gap:12px">
+        <a class="btn" href="#" id="viewLive" target="_blank">Live ko'rish</a>
+        <a style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);display:inline-flex;align-items:center" id="viewCode" href="#" target="_blank">Kodga o'tish</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS: Animations & Interactivity -->
+  <script>
+    // Basic dynamic bits
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle
+    (function(){
+      const root = document.documentElement;
+      const toggle = document.getElementById('themeToggle');
+      const iconSun = document.getElementById('iconSun');
+      const iconMoon = document.getElementById('iconMoon');
+
+      // load saved preference
+      const saved = localStorage.getItem('theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      if(saved === 'light') {
+        root.setAttribute('data-theme','light');
+        iconSun.style.display = 'inline-block';
+        iconMoon.style.display = 'none';
+        toggle.setAttribute('aria-pressed','true');
+      } else {
+        root.removeAttribute('data-theme');
+        iconSun.style.display = 'none';
+        iconMoon.style.display = 'inline-block';
+        toggle.setAttribute('aria-pressed','false');
+      }
+
+      toggle.addEventListener('click', () => {
+        const isLight = root.getAttribute('data-theme') === 'light';
+        if(isLight){
+          root.removeAttribute('data-theme');
+          iconSun.style.display = 'none';
+          iconMoon.style.display = 'inline-block';
+          toggle.setAttribute('aria-pressed','false');
+          localStorage.setItem('theme','dark');
+        } else {
+          root.setAttribute('data-theme','light');
+          iconSun.style.display = 'inline-block';
+          iconMoon.style.display = 'none';
+          toggle.setAttribute('aria-pressed','true');
+          localStorage.setItem('theme','light');
+        }
+      });
+    })();
+
+    // Simple typewriter effect (no libs)
+    (function(){
+      const el = document.getElementById('typewriter');
+      const phrases = ['Frontend developer', 'Animatsiyalar ustasi', 'Figma → HTML'];
+      let pIndex = 0, charIndex = 0, reverse = false;
+
+      function tick(){
+        const current = phrases[pIndex];
+        if(!reverse){
+          charIndex++;
+          el.textContent = current.slice(0,charIndex);
+          if(charIndex === current.length) {
+            reverse = true;
+            setTimeout(tick, 900);
+            return;
+          }
+        } else {
+          charIndex--;
+          el.textContent = current.slice(0,charIndex);
+          if(charIndex === 0){
+            reverse = false;
+            pIndex = (pIndex + 1) % phrases.length;
+          }
+        }
+        setTimeout(tick, reverse ? 30 : 70);
+      }
+      tick();
+    })();
+
+    // Simple particles generator (lightweight)
+    (function(){
+      const p = document.getElementById('particles');
+      const n = 12;
+      for(let i=0;i<n;i++){
+        const node = document.createElement('div');
+        const size = Math.random()*10 + 6;
+        node.style.width = node.style.height = size + 'px';
+        node.style.position = 'absolute';
+        node.style.left = (Math.random()*100) + '%';
+        node.style.top = (Math.random()*100) + '%';
+        node.style.background = 'linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02))';
+        node.style.borderRadius = '50%';
+        node.style.filter = 'blur(6px)';
+        node.style.opacity = (Math.random()*0.6 + 0.15).toString();
+        node.style.transform = 'translate3d(0,0,0)';
+        node.style.transition = 'transform 6000ms linear';
+        p.appendChild(node);
+        // animate
+        (function(el){
+          setInterval(()=> {
+            const tx = (Math.random()*40 - 20);
+            const ty = (Math.random()*40 - 20);
+            el.style.transform = 'translate('+tx+'px,'+ty+'px)';
+          }, 2000 + Math.random()*3000);
+        })(node);
+      }
+    })();
+
+    // Skills bars animate on scroll into view
+    (function(){
+      const bars = document.querySelectorAll('.bar');
+      function animateBars(){
+        bars.forEach(b=>{
+          const val = b.getAttribute('data-value') || 60;
+          b.style.width = val + '%';
+        });
+      }
+      // simple intersection observer
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting) { animateBars(); obs.disconnect(); }
+        });
+      }, {threshold:0.25});
+      obs.observe(document.getElementById('skillsList'));
+    })();
+
+    // Portfolio items (demo data). In real world, fetch from server.
+    const projects = [
+      {id:1,title:'Portfolio Website',desc:'Interaktiv portfolio sayti — GSAP animatsiyalar va responsive dizayn.',img:'https://picsum.photos/seed/p1/800/600',live:'#',code:'#'},
+      {id:2,title:'Landing Page',desc:'Yuklab olinadigan, ajoyib marketing landing.',img:'https://picsum.photos/seed/p2/800/600',live:'#',code:'#'},
+      {id:3,title:'Dashboard UI',desc:'Admin dashboard prototipi — charts va tables.',img:'https://picsum.photos/seed/p3/800/600',live:'#',code:'#'},
+      {id:4,title:'E-commerce',desc:'Oddiy e-commerce UI prototipi.',img:'https://picsum.photos/seed/p4/800/600',live:'#',code:'#'},
+      {id:5,title:'Animated Game UI',desc:'Small HTML5 game interface & animations.',img:'https://picsum.photos/seed/p5/800/600',live:'#',code:'#'},
+      {id:6,title:'Blog Template',desc:'Responsive blog platform template.',img:'https://picsum.photos/seed/p6/800/600',live:'#',code:'#'}
+    ];
+
+    (function renderPortfolio(){
+      const grid = document.getElementById('portfolioGrid');
+      projects.forEach(p=>{
+        const node = document.createElement('div');
+        node.className = 'card';
+        node.setAttribute('tabindex','0');
+        node.innerHTML = `
+          <img src="${p.img}" alt="${p.title}">
+          <h3>${p.title}</h3>
+          <p>${p.desc}</p>
+        `;
+        node.addEventListener('click', ()=> openModal(p));
+        node.addEventListener('keypress', (e)=> { if(e.key==='Enter') openModal(p) });
+        grid.appendChild(node);
+      });
+    })();
+
+    // Modal logic
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalMedia = document.getElementById('modalMedia');
+    const viewLive = document.getElementById('viewLive');
+    const viewCode = document.getElementById('viewCode');
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e)=> { if(e.target === modalBackdrop) closeModal(); });
+
+    function openModal(project){
+      modalTitle.textContent = project.title;
+      modalDesc.textContent = project.desc;
+      modalMedia.innerHTML = `<img src="${project.img}" alt="${project.title}" style="width:100%;border-radius:8px;max-height:420px;object-fit:cover">`;
+      viewLive.href = project.live;
+      viewCode.href = project.code;
+      modalBackdrop.classList.add('show');
+      modalBackdrop.setAttribute('aria-hidden','false');
+    }
+    function closeModal(){
+      modalBackdrop.classList.remove('show');
+      modalBackdrop.setAttribute('aria-hidden','true');
+    }
+
+    // Contact form handling (frontend)
+    function handleContact(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const status = document.getElementById('contactStatus');
+
+      // Basic validation
+      if(name.length < 2 || message.length < 6){
+        status.textContent = 'Iltimos, toʻgʻri maʼlumot kiriting.';
+        return false;
+      }
+      if(!/^\S+@\S+\.\S+$/.test(email)){
+        status.textContent = 'Iltimos amal qiladigan email kiriting.';
+        return false;
+      }
+
+      // Simulate send (since no backend) — show success then clear
+      status.textContent = 'Yuborilmoqda...';
+      setTimeout(()=>{
+        status.textContent = 'Rahmat! Xabaringiz qabul qilindi. Men tez orada bogʻlanaman.';
+        document.getElementById('contactForm').reset();
+      }, 900);
+
+      return false; // prevent navigation
+    }
+
+    // Download CV (demo)
+    function downloadCV(){
+      const txt = `Azizbek Karimov - Frontend Developer\nEmail: example@mail.com\nSkills: HTML, CSS, JS, GSAP\nPortfolio: https://example.com`;
+      const blob = new Blob([txt], {type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Azizbek_Karimov_CV.txt';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // Small accessibility: focus trap for modal (basic)
+    (function(){
+      document.addEventListener('keydown',(e)=>{
+        if(e.key === 'Escape'){
+          closeModal();
+        }
+      });
+    })();
+
+    // Smooth scroll for internal links
+    (function(){
+      document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener('click', (e)=>{
+          const href = a.getAttribute('href');
+          if(href === '#') return;
+          const el = document.querySelector(href);
+          if(el){
+            e.preventDefault();
+            el.scrollIntoView({behavior:'smooth',block:'start'});
+          }
+        });
+      });
+    })();
+
+    // Light performance tweak: lazyload images by attribute (basic)
+    (function(){
+      document.querySelectorAll('#portfolioGrid img').forEach(img=>{
+        img.loading = 'lazy';
+      });
+    })();
+  </script>
+</body>
+</html>
